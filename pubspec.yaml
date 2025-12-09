@@ -1,8 +1,8 @@
 name: switch_spm
 description: A sample command-line application.
-version: 1.0.0
+version: 1.0.1
 
-# repository: https://github.com/my_org/my_repo
+repository: https://github.com/nemr0/switch_spm
 
 environment:
   sdk: ^3.9.2

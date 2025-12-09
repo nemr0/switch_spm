@@ -122,7 +122,7 @@ class SwitchSpm {
       return;
     }
     if (isSPMEnabledd) {
-      final res = await _disableSPM(_onUpdate);
+      final res = await _disableSPM();
       if (res.success == false) {
         _onUpdate(res);
         return;

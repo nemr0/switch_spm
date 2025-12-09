@@ -25,7 +25,13 @@ commands (`flutter clean && flutter pub get` for single apps, or
 - `melos` (if you use mono-repo workflows)
 
 ## Install / Run
+To activate the package from a Git repository, you can use the following command:
 
+```bash
+dart pub global activate --source git https://github.com/nemr0/switch_spm
+# then run
+spmswitch [--verbose]
+```
 From the repository root you can run directly using Dart:
 
 ```bash
@@ -38,7 +44,7 @@ local path, you can use:
 ```bash
 dart pub global activate --source path .
 # then run
-switch_spm [--verbose]
+spmswitch [--verbose]
 ```
 
 ## Usage
@@ -51,7 +57,7 @@ the current state and then flip it):
 dart run bin/switch_spm.dart --verbose
 
 # or if globally activated
-switch_spm -v
+spmswitch -v
 ```
 
 The command will print success/failure messages and run the cleanup
@@ -80,22 +86,10 @@ cd ~/projects/my_flutter_app
 dart run bin/switch_spm.dart
 ```
 
-## Testing
-
-Run the package tests with:
-
-```bash
-dart test
-```
-
-## Contributing
-
-Issues and PRs are welcome. If you add functionality, please include
-tests and update this README with usage examples for new flags.
 
 ## License
 
 This project is provided under the MIT license — see the `LICENSE` file
 if present.
 A sample command-line application with an entrypoint in `bin/`, library code
-in `lib/`, and example unit test in `test/`.
+in `lib/`.
