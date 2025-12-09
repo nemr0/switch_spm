@@ -33,6 +33,7 @@ typedef OnUpdate = void Function(Result, {bool? info});
 /// ```
 class SwitchSpm {
   bool _verbose = false;
+
   /// Parse CLI arguments and update internal flags.
   ///
   /// Currently supports the `-v|--verbose` flag which enables verbose error
@@ -53,6 +54,7 @@ class SwitchSpm {
   }
 
   final logger = Logger();
+
   /// Generic update handler that routes [Result] messages to the logger.
   ///
   /// When [info] is true the message is logged as informational. Otherwise
@@ -110,12 +112,12 @@ class SwitchSpm {
       _onUpdate(isSPMEnabledResult);
       return;
     }
+    _onUpdate(isSPMEnabledResult, info: true);
     final isSPMEnabledd = isSPMEnabledResult.data! as bool;
 
     final areYouSure = _confirm(
       'Are you sure you want to ${isSPMEnabledd ? 'disable' : 'enable'} SPM?',
     );
-    _onUpdate(isSPMEnabledResult, info: true);
 
     if (areYouSure == false) {
       _onInfo('❌ Operation cancelled by user.');
@@ -295,14 +297,14 @@ class SwitchSpm {
           .transform(utf8.decoder)
           .transform(const LineSplitter())
           .listen((line) {
-        _onUpdate(Result.success(message: line), info: true);
-      });
+            _onUpdate(Result.success(message: line), info: true);
+          });
       process.stderr
           .transform(utf8.decoder)
           .transform(const LineSplitter())
           .listen((line) {
-        _onUpdate(Result.success(message: line), info: true);
-      });
+            _onUpdate(Result.success(message: line), info: true);
+          });
 
       final exitCode = await process.exitCode;
       if (exitCode != 0) {
