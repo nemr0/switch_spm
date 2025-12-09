@@ -1,0 +1,1 @@
+enum ProjectType { monoRepo, flutterApp, none }
